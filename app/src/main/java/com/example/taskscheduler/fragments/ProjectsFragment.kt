@@ -1,5 +1,6 @@
 package com.example.taskscheduler.fragments
 
+import android.app.DatePickerDialog
 import android.os.Bundle
 import android.view.*
 import android.widget.EditText
@@ -11,6 +12,7 @@ import com.example.taskscheduler.adapters.ProjectAdapter
 import com.example.taskscheduler.database.DatabaseHelper
 import com.example.taskscheduler.database.Project
 import com.example.taskscheduler.databinding.FragmentProjectsBinding
+import java.util.*
 
 class ProjectsFragment : Fragment() {
     private var _binding: FragmentProjectsBinding? = null
@@ -57,7 +59,6 @@ class ProjectsFragment : Fragment() {
     }
 
     private fun showAddProjectDialog() {
-        // XML файлгүйгээр programmatically dialog үүсгэнэ
         val layout = LinearLayout(requireContext()).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(60, 40, 60, 20)
@@ -70,7 +71,14 @@ class ProjectsFragment : Fragment() {
             hint = "Тайлбар"
         }
         val etDeadline = EditText(requireContext()).apply {
-            hint = "Дуусах огноо (жнь: May 30, 2025)"
+            hint = "Дуусах огноо сонгох"
+            isFocusable = false
+            setOnClickListener {
+                val cal = Calendar.getInstance()
+                DatePickerDialog(requireContext(), { _, y, m, d ->
+                    this.setText(String.format(Locale.getDefault(), "%d-%02d-%02d", y, m + 1, d))
+                }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()
+            }
         }
 
         layout.addView(etTitle)

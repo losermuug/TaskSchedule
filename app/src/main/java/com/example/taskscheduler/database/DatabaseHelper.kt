@@ -34,7 +34,7 @@ class DatabaseHelper(context: Context) :
     }
 
     override fun onCreate(db: SQLiteDatabase) {
-        // Projects хүснэгт ЭХЭЛЖ үүснэ (tasks нь project-д хамаарах тул)
+
         val createProjectsTable = """
             CREATE TABLE $TABLE_PROJECTS (
                 $COL_PROJECT_ID_PK INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -47,7 +47,7 @@ class DatabaseHelper(context: Context) :
 
         // Tasks хүснэгт — project_id нь FOREIGN KEY болно
         val createTasksTable = """
-            CREATE TABLE $TABLE_TASKS (
+            CREATE TABLE $TABLE_TASKS  (
                 $COL_TASK_ID INTEGER PRIMARY KEY AUTOINCREMENT,
                 $COL_TITLE TEXT NOT NULL,
                 $COL_DESCRIPTION TEXT,
@@ -59,14 +59,14 @@ class DatabaseHelper(context: Context) :
                 $COL_COMPLETED INTEGER DEFAULT 0,
                 $COL_REMIND INTEGER DEFAULT 0,
                 $COL_PROJECT_ID INTEGER DEFAULT -1,
-                FOREIGN KEY($COL_PROJECT_ID) REFERENCES $TABLE_PROJECTS($COL_PROJECT_ID_PK) ON DELETE CASCADE
+                FOREIGN KEY($COL_P ROJECT_ID) REFERENCES $TABLE_PROJECTS($COL_PROJECT_ID_PK) ON DELETE CASCADE
             )
         """.trimIndent()
 
         db.execSQL("PRAGMA foreign_keys = ON")
         db.execSQL(createProjectsTable)
         db.execSQL(createTasksTable)
-        // Sample data устгагдлаа — insertSampleData() дуудахгүй
+
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
@@ -77,7 +77,7 @@ class DatabaseHelper(context: Context) :
 
     override fun onOpen(db: SQLiteDatabase) {
         super.onOpen(db)
-        // Апп нээх бүрт foreign key идэвхжүүлнэ
+
         db.execSQL("PRAGMA foreign_keys = ON")
     }
 

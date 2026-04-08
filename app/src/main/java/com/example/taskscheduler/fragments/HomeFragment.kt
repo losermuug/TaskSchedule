@@ -1,6 +1,7 @@
 package com.example.taskscheduler.fragments
 
 import android.app.AlertDialog
+import android.app.DatePickerDialog
 import android.os.Bundle
 import android.view.*
 import android.widget.EditText
@@ -132,7 +133,16 @@ class HomeFragment : Fragment() {
         }
         val etTitle = EditText(requireContext()).apply { hint = "Төслийн нэр" }
         val etDesc = EditText(requireContext()).apply { hint = "Тайлбар" }
-        val etDeadline = EditText(requireContext()).apply { hint = "Дуусах огноо (жнь: May 30, 2025)" }
+        val etDeadline = EditText(requireContext()).apply {
+            hint = "Дуусах огноо сонгох"
+            isFocusable = false
+            setOnClickListener {
+                val cal = Calendar.getInstance()
+                DatePickerDialog(requireContext(), { _, y, m, d ->
+                    this.setText(String.format(Locale.getDefault(), "%d-%02d-%02d", y, m + 1, d))
+                }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()
+            }
+        }
         layout.addView(etTitle)
         layout.addView(etDesc)
         layout.addView(etDeadline)
